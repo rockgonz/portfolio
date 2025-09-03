@@ -56,7 +56,7 @@ export default function HomePage() {
         const C = registry[s.id] as any
         //return <C key={s.id} section={s} />   // ✅ always pass "section"
         if (s.id === "header") {
-          return <C key={s.id} section={s} />
+          return <C key={s.id} section={s} layout={layout}/>
         }
         return (
           <section id={s.id} key={s.id} className="scroll-mt-20">

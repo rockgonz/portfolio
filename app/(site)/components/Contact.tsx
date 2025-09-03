@@ -194,7 +194,8 @@ export default function Contact({
             {status === 'error' && (
             <p className="text-red-600 mt-2 text-sm">
               Failed to send message. Please make sure you have provided your Mailgun credentials. You can either: <br />
-              Add <strong>Environment Variables</strong> in Vercel: <br />
+              1️⃣ In the <strong>Mailgun Settings</strong> at the bottom of the <strong>Contact section</strong> in the <strong>Layout Settings panel</strong>, or <br />
+              2️⃣ As <strong>Environment Variables</strong> in Vercel: <br />
               &nbsp;&nbsp;• MAILGUN_API_KEY <br />
               &nbsp;&nbsp;• MAILGUN_DOMAIN <br />
               &nbsp;&nbsp;• CONTACT_OWNER_EMAIL (e.g., your email: <code>#youremail@example.com</code>)

@@ -8,8 +8,10 @@ import { SectionConfig } from '@/config/layout'
 
 export default function Header({
   section,
+  layout,
 }: {
-  section: Extract<SectionConfig, { id: 'header' }>
+  section: Extract<SectionConfig, { id: 'header' }>,
+  layout: SectionConfig[]
 }) {
   const nav = section.nav || []
   const siteName = section.siteName || 'My Portfolio'
@@ -18,6 +20,10 @@ export default function Header({
   const headTitle = section.headTitle || siteName
 
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const enabledSections = layout.filter(s => s.enabled).map(s => `#${s.id}`);
+  const filteredNav = nav.filter(n => enabledSections.includes(n.href));
+
 
   return (
     <>
@@ -34,7 +40,7 @@ export default function Header({
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex gap-6 text-sm">
-            {nav.map((n) => (
+            {filteredNav.map((n) => (
               <a
                 key={n.href}
                 href={n.href}

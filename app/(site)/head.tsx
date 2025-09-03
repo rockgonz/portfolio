@@ -12,7 +12,7 @@ export default function RootLayout({ children, layout }: { children: React.React
         <title>{title}</title>
       </head>
       <body>
-        {headerSection?.enabled && <Header section={headerSection} />}
+        {headerSection?.enabled && <Header section={headerSection} layout={layout} />}
         {children}
       </body>
     </html>
